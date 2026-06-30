@@ -1,0 +1,236 @@
+[22-Aug-2025 16:20:46 Europe/Berlin] Raw input: {"name":"Admin","email":"admin@gmail.com","invite_code":"SETUP123","password":"741852VK","confirm_password":"741852VK","terms":"on","role":"admin"}
+[22-Aug-2025 16:20:46 Europe/Berlin] Decoded data: Array
+(
+    [name] => Admin
+    [email] => admin@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852VK
+    [confirm_password] => 741852VK
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 16:20:47 Europe/Berlin] Database error in admin_register: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'status' in 'field list'
+[22-Aug-2025 16:20:54 Europe/Berlin] Raw input: {"name":"Admin","email":"admin1@gmail.com","invite_code":"SETUP123","password":"741852VK","confirm_password":"741852VK","terms":"on","role":"admin"}
+[22-Aug-2025 16:20:54 Europe/Berlin] Decoded data: Array
+(
+    [name] => Admin
+    [email] => admin1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852VK
+    [confirm_password] => 741852VK
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 16:20:54 Europe/Berlin] Database error in admin_register: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'status' in 'field list'
+[22-Aug-2025 16:21:01 Europe/Berlin] Raw input: {"name":"Admin","email":"admin2@gmail.com","invite_code":"SETUP123","password":"741852VK","confirm_password":"741852VK","terms":"on","role":"admin"}
+[22-Aug-2025 16:21:01 Europe/Berlin] Decoded data: Array
+(
+    [name] => Admin
+    [email] => admin2@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852VK
+    [confirm_password] => 741852VK
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 16:21:01 Europe/Berlin] Database error in admin_register: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'status' in 'field list'
+[22-Aug-2025 16:21:14 Europe/Berlin] Raw input: {"name":"Admin","email":"vk@gmail.com","invite_code":"SETUP123","password":"741852VK","confirm_password":"741852VK","terms":"on","role":"admin"}
+[22-Aug-2025 16:21:14 Europe/Berlin] Decoded data: Array
+(
+    [name] => Admin
+    [email] => vk@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852VK
+    [confirm_password] => 741852VK
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 16:21:14 Europe/Berlin] Database error in admin_register: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'status' in 'field list'
+[22-Aug-2025 16:22:00 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'status' in 'field list' in C:\xampp\htdocs\job\api\auth.php:162
+Stack trace:
+#0 C:\xampp\htdocs\job\api\auth.php(162): PDO->prepare('SELECT user_id ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\job\api\auth.php on line 162
+[22-Aug-2025 16:39:19 Europe/Berlin] Raw input: {
+    "email":  "testadmin@test.com",
+    "name":  "Test Admin",
+    "password":  "testpass123",
+    "invite_code":  "SETUP123"
+}
+[22-Aug-2025 16:39:19 Europe/Berlin] Decoded data: Array
+(
+    [email] => testadmin@test.com
+    [name] => Test Admin
+    [password] => testpass123
+    [invite_code] => SETUP123
+)
+
+[22-Aug-2025 22:18:04 Europe/Berlin] Raw input: {"name":"HAPPY","email":"happy@gmail.com","invite_code":"SETUP123","password":"happy01","confirm_password":"happy01","terms":"on","role":"admin"}
+[22-Aug-2025 22:18:04 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => happy@gmail.com
+    [invite_code] => SETUP123
+    [password] => happy01
+    [confirm_password] => happy01
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 22:18:21 Europe/Berlin] Raw input: {"name":"HAPPY","email":"happy@gmail.com","invite_code":"SETUP123","password":"happy001","confirm_password":"happy001","terms":"on","role":"admin"}
+[22-Aug-2025 22:18:21 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => happy@gmail.com
+    [invite_code] => SETUP123
+    [password] => happy001
+    [confirm_password] => happy001
+    [terms] => on
+    [role] => admin
+)
+
+[22-Aug-2025 22:18:21 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 07:18:47 Europe/Berlin] Raw input: {"name":"ADMIN","email":"vadmin@gmail.com","invite_code":"SETUP123","password":"12345678","confirm_password":"12345678","terms":"on","role":"admin"}
+[23-Aug-2025 07:18:47 Europe/Berlin] Decoded data: Array
+(
+    [name] => ADMIN
+    [email] => vadmin@gmail.com
+    [invite_code] => SETUP123
+    [password] => 12345678
+    [confirm_password] => 12345678
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 07:18:47 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 08:59:52 Europe/Berlin] Raw input: {"name":"VAISHNAVI","email":"v1@gmail.com","invite_code":"SETUP123","password":"12345678","confirm_password":"12345678","terms":"on","role":"admin"}
+[23-Aug-2025 08:59:52 Europe/Berlin] Decoded data: Array
+(
+    [name] => VAISHNAVI
+    [email] => v1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 12345678
+    [confirm_password] => 12345678
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 08:59:52 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 15:22:15 Europe/Berlin] Raw input: {"name":"VAISHNAVI","email":"v7@gmail.com","invite_code":"SETUP123","password":"456123vk","confirm_password":"456123vk","terms":"on","role":"admin"}
+[23-Aug-2025 15:22:15 Europe/Berlin] Decoded data: Array
+(
+    [name] => VAISHNAVI
+    [email] => v7@gmail.com
+    [invite_code] => SETUP123
+    [password] => 456123vk
+    [confirm_password] => 456123vk
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 15:22:15 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 16:16:28 Europe/Berlin] Raw input: {"name":"VAISHNAVI","email":"v4@gmail.com","invite_code":"SETUP123","password":"789456123","confirm_password":"789456123","terms":"on","role":"admin"}
+[23-Aug-2025 16:16:28 Europe/Berlin] Decoded data: Array
+(
+    [name] => VAISHNAVI
+    [email] => v4@gmail.com
+    [invite_code] => SETUP123
+    [password] => 789456123
+    [confirm_password] => 789456123
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 16:16:28 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 16:32:23 Europe/Berlin] Raw input: {"name":"VAISHNAVI","email":"a@gmail.com","invite_code":"SETUP123","password":"123456789","confirm_password":"123456789","terms":"on","role":"admin"}
+[23-Aug-2025 16:32:23 Europe/Berlin] Decoded data: Array
+(
+    [name] => VAISHNAVI
+    [email] => a@gmail.com
+    [invite_code] => SETUP123
+    [password] => 123456789
+    [confirm_password] => 123456789
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 16:32:23 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 18:34:33 Europe/Berlin] Raw input: {"name":"HAPPY","email":"h1@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 18:34:33 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => h1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 18:34:58 Europe/Berlin] Raw input: {"name":"HAPPY","email":"h1@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 18:34:58 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => h1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 18:34:58 Europe/Berlin] Database error in admin_register: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'h1@gmail.com' for key 'email'
+[23-Aug-2025 18:38:45 Europe/Berlin] Raw input: {"name":"HAPPY","email":"happy1@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 18:38:45 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => happy1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 18:45:35 Europe/Berlin] Raw input: {"name":"HAPPY","email":"h1@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 18:45:35 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => h1@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 18:45:36 Europe/Berlin] Database error in admin_register: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'h1@gmail.com' for key 'email'
+[23-Aug-2025 18:45:43 Europe/Berlin] Raw input: {"name":"HAPPY","email":"h10@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 18:45:43 Europe/Berlin] Decoded data: Array
+(
+    [name] => HAPPY
+    [email] => h10@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+
+[23-Aug-2025 18:45:43 Europe/Berlin] Notification error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'title' in 'field list'
+[23-Aug-2025 20:36:28 Europe/Berlin] Raw input: {"name":"vk","email":"vk21@gmail.com","invite_code":"SETUP123","password":"741852963","confirm_password":"741852963","terms":"on","role":"admin"}
+[23-Aug-2025 20:36:28 Europe/Berlin] Decoded data: Array
+(
+    [name] => vk
+    [email] => vk21@gmail.com
+    [invite_code] => SETUP123
+    [password] => 741852963
+    [confirm_password] => 741852963
+    [terms] => on
+    [role] => admin
+)
+

@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFind - Find Your Dream Job</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #4cc9f0;
+            --accent-color: #f72585;
+            --success-color: #06d6a0;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --background: #ffffff;
+            --background-alt: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --shadow-hover: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --gradient-secondary: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+            --gradient-accent: linear-gradient(135deg, #f72585 0%, #b5179e 100%);
+        }
+
+        .dark-mode {
+            --primary-color: #4cc9f0;
+            --secondary-color: #4895ef;
+            --accent-color: #f72585;
+            --text-dark: #f8f9fa;
+            --text-light: #e9ecef;
+            --background: #121212;
+            --background-alt: #1e1e1e;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --header-bg: rgba(18, 18, 18, 0.95);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 47% 33%, hsl(220, 80%, 90%) 0, transparent 59%),
+                radial-gradient(at 82% 65%, hsl(200, 80%, 90%) 0, transparent 55%);
+        }
+
+        .dark-mode body {
+            background-image: 
+                radial-gradient(at 47% 33%, hsl(220, 30%, 15%) 0, transparent 59%),
+                radial-gradient(at 82% 65%, hsl(200, 30%, 15%) 0, transparent 55%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 18px 0;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 6px 0;
+            font-size: 1rem;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            position: relative;
+        }
+
+        .auth-dropdown {
+            position: relative;
+        }
+
+        .auth-dropdown-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 8px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border-color);
+            min-width: 200px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .auth-dropdown-content.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .auth-option {
+            display: block;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 8px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .auth-option:last-child {
+            margin-bottom: 0;
+        }
+
+        .auth-option:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .theme-toggle {
+            background: var(--background-alt);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            margin-left: 15px;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+        
+        .hero-text {
+            flex: 1;
+            max-width: 580px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 380px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            padding: 30px;
+            text-align: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .image-placeholder h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .image-placeholder p {
+            color: var(--text-light);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--background-alt);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex: 1;
+            min-width: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: var(--background);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .section-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .feature-desc {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            padding: 100px 0;
+            background: var(--background-alt);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .testimonial-text:before {
+            content: "\201C";
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            position: absolute;
+            left: 0;
+            top: -20px;
+            font-family: serif;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h4 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            margin: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: white;
+            color: var(--primary-color);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--background-alt);
+            padding: 80px 0 30px;
+            color: var(--text-dark);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-left: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                max-width: 100%;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .auth-dropdown-content {
+                right: auto;
+                left: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .image-container {
+                height: 300px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .auth-dropdown-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    
+/* === Admin Approvals UI (shield button + modals) === */
+.admin-approve-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f72585 0%,#b5179e 100%);color:#fff;display:flex;justify-content:center;align-items:center;cursor:pointer;margin-left:12px;font-size:1.1rem;box-shadow:0 8px 32px rgba(31,38,135,.15);transition:transform .2s ease,box-shadow .2s ease}
+.admin-approve-btn:hover{transform:scale(1.06);box-shadow:0 10px 40px rgba(31,38,135,.22)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);justify-content:center;align-items:center;z-index:2000}
+.modal-container{background:var(--card-bg,#fff);color:var(--text-dark,#111827);padding:28px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.18);width:min(900px,92vw)}
+.modal-container .modal-actions{margin-top:18px;display:flex;gap:10px;justify-content:flex-end}
+.modal-container .btn{padding:10px 16px;border-radius:10px;border:none;font-weight:600;cursor:pointer}
+.modal-container .btn-primary{background:linear-gradient(135deg,#4361ee,#3a0ca3);color:#fff}
+.modal-container .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,.12)}
+/* Admin list table */
+#adminList table{width:100%;border-collapse:collapse;margin-top:10px}
+#adminList th,#adminList td{padding:12px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left}
+#adminList th{background:rgba(0,0,0,.04);font-weight:700}
+#adminList .approve{background:#22c55e;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+#adminList .reject{background:#ef4444;color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+/* Dark adjustments */
+.dark-mode .modal-container{background:rgba(30,30,30,.92);color:#e5e7eb}
+.dark-mode #adminList th{background:rgba(255,255,255,.06)}
+.dark-mode #adminList th,#adminList td{border-bottom:1px solid rgba(255,255,255,.1)}
+
+</style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-briefcase"></i>
+                JobFind
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Job Search</a></li>
+                    <li><a href="#">Employers</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <div class="auth-dropdown">
+                    <button class="auth-dropdown-btn">
+                        <i class="fas fa-user"></i> Login
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="auth-dropdown-content">
+                        <a href="candidate_login.php" class="auth-option">
+                            <i class="fas fa-user-graduate"></i> Candidate Login
+                        </a>
+                        <a href="admin_login.php" class="auth-option">
+                            <i class="fas fa-user-tie"></i> Admin Login
+                        </a>
+                    </div>
+                </div>
+                <div class="auth-dropdown">
+                    <button class="auth-dropdown-btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="auth-dropdown-content">
+                        <a href="candidate_register.php" class="auth-option">
+                            <i class="fas fa-user-graduate"></i> Candidate Register
+                        </a>
+                        <a href="admin_register.php" class="auth-option">
+                            <i class="fas fa-user-tie"></i> Admin Register
+                        </a>
+                    </div>
+                </div>
+                <div class="theme-toggle" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="admin-approve-btn" onclick="openApprovalModal()" title="Admin Approvals">
+    <i class="fas fa-shield-halved"></i>
+</div>
+
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Find Your Dream Job Worldwide</h1>
+                <p class="hero-subtitle">Join thousands of professionals who have found their perfect career match through our global platform. Create your profile, showcase your skills, and connect with top employers around the world.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="openRegisterModal()">Get Started</button>
+                    <button class="btn btn-outline" onclick="openLoginModal()">Sign In</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <i class="fas fa-search-location"></i>
+                        <h3>Global Opportunities</h3>
+                        <p>Login or register to explore thousands of international opportunities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats-section">
+        <div class="container stats-container">
+            <div class="stat-item">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-label">Job Opportunities</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">120+</div>
+                <div class="stat-label">Countries</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15,000+</div>
+                <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span>JobFind</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Matching</h3>
+                    <p class="feature-desc">Our AI algorithm matches you with jobs that fit your skills and preferences perfectly across global markets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="feature-title">Global Reach</h3>
+                    <p class="feature-desc">Access opportunities from companies in over 120 countries around the world.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Secure Platform</h3>
+                    <p class="feature-desc">Your data is encrypted and secure. You control who sees your information.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Success <span>Stories</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"JobFind helped me find my dream job in Germany. The process was smooth and the support team was incredibly helpful throughout my relocation."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Software Engineer at TechGlobal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I was able to transition from a local role to an international position with a 40% salary increase. The platform made it easy to connect with global employers."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Marketing Director at WorldConnect</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The visa and relocation support offered through JobFind made my move to Canada seamless. I started my new job within 2 months of applying!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amina Okon</h4>
+                            <p>Product Manager at NorthTech</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready for Your Global Career?</h2>
+                <p class="cta-text">Join thousands of professionals who have accelerated their careers with JobFind. Create your free profile today!</p>
+                <button class="cta-button" onclick="openRegisterModal()">Get Started Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JobFind</h3>
+                    <p>Connecting talent with opportunities worldwide. Our mission is to help you build the career you deserve, wherever you want to be.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>For Candidates</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                        <li><a href="#">Relocation Guide</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>For Employers</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Browse Candidates</a></li>
+                        <li><a href="#">Recruiting Solutions</a></li>
+                        <li><a href="#">Pricing Plans</a></li>
+                        <li><a href="#">Employer Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Visa Assistance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 JobFind. All rights reserved. Connecting global talent with opportunities.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const themeToggle = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.classList.remove('fa-moon');
+                themeToggle.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.classList.remove('fa-sun');
+                themeToggle.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const themeToggle = document.querySelector('.theme-toggle i');
+            themeToggle.classList.remove('fa-moon');
+            themeToggle.classList.add('fa-sun');
+        }
+
+        // Modal functions for login/register
+        function openLoginModal() {
+            // In a real implementation, this would open a modal
+            // For now, redirect to candidate login
+            window.location.href = 'candidate_login.php';
+        }
+
+        function openRegisterModal() {
+            // In a real implementation, this would open a modal
+            // For now, redirect to candidate register
+            window.location.href = 'candidate_register.php';
+        }
+
+        // Dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdowns = document.querySelectorAll('.auth-dropdown');
+            let activeDropdown = null;
+
+            dropdowns.forEach(dropdown => {
+                const button = dropdown.querySelector('.auth-dropdown-btn');
+                const content = dropdown.querySelector('.auth-dropdown-content');
+
+                // Show dropdown on button click
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Close other dropdowns
+                    if (activeDropdown && activeDropdown !== dropdown) {
+                        activeDropdown.querySelector('.auth-dropdown-content').classList.remove('show');
+                    }
+                    
+                    // Toggle current dropdown
+                    content.classList.toggle('show');
+                    activeDropdown = content.classList.contains('show') ? dropdown : null;
+                });
+
+                // Keep dropdown open when hovering over content
+                content.addEventListener('mouseenter', function() {
+                    if (activeDropdown === dropdown) {
+                        content.classList.add('show');
+                    }
+                });
+
+                content.addEventListener('mouseleave', function() {
+                    if (activeDropdown === dropdown) {
+                        content.classList.remove('show');
+                        activeDropdown = null;
+                    }
+                });
+
+                // Keep dropdown open when hovering over button
+                button.addEventListener('mouseenter', function() {
+                    if (activeDropdown === dropdown) {
+                        content.classList.add('show');
+                    }
+                });
+
+                button.addEventListener('mouseleave', function() {
+                    // Small delay to allow moving to content
+                    setTimeout(() => {
+                        if (activeDropdown === dropdown && !content.matches(':hover')) {
+                            content.classList.remove('show');
+                            activeDropdown = null;
+                        }
+                    }, 100);
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.auth-dropdown')) {
+                    dropdowns.forEach(dropdown => {
+                        dropdown.querySelector('.auth-dropdown-content').classList.remove('show');
+                    });
+                    activeDropdown = null;
+                }
+            });
+
+            // Animation on scroll
+            const fadeElements = document.querySelectorAll('.feature-card, .testimonial-card, .stat-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+
+<!-- Security Key Modal -->
+<div class="modal-overlay" id="approvalModal">
+  <div class="modal-container" style="max-width:420px">
+    <h2 style="margin:0 0 10px 0">Enter Security Key</h2>
+    <p style="opacity:.8;margin-bottom:12px">Only site administrator can access this area.</p>
+    <input type="password" id="securityKey" placeholder="Enter key">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="document.getElementById('approvalModal').style.display='none'">Cancel</button>
+      <button class="btn btn-primary" onclick="validateKey()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Approval Panel -->
+<div class="modal-overlay" id="adminPanel">
+  <div class="modal-container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <h2 style="margin:0">Pending Admin Requests</h2>
+      <button class="btn btn-ghost" onclick="closeAdminPanel()">Close</button>
+    </div>
+    <div id="adminList" style="max-height:60vh;overflow:auto"></div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  // Dark mode toggle resilience (optional: keeps existing code intact)
+
+  window.openApprovalModal = function(){ document.getElementById('approvalModal').style.display='flex'; };
+
+  window.validateKey = function(){
+    var key = document.getElementById('securityKey').value || '';
+    // TODO: replace with your real secret key
+    if(key === 'ADMIN2025'){
+      document.getElementById('approvalModal').style.display='none';
+      openAdminPanel();
+    }else{
+      alert('Invalid Security Key');
+    }
+  };
+
+  window.openAdminPanel = function(){
+    document.getElementById('adminPanel').style.display='flex';
+    loadPendingAdmins();
+  };
+
+  window.closeAdminPanel = function(){
+    document.getElementById('adminPanel').style.display='none';
+  };
+
+  window.loadPendingAdmins = function(){
+    fetch('../api/admin_approve.php?action=pending_admins', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include'
+    }).then(r=>r.json()).then(function(data){
+      var container = document.getElementById('adminList');
+      container.innerHTML = '';
+      if(!data || !data.pending_admins || data.pending_admins.length===0){
+        container.innerHTML = '<p style="opacity:.8">No pending admins.</p>';
+        return;
+      }
+      var html = '<table><thead><tr><th>Name</th><th>Email</th><th>Requested</th><th style="width:220px">Action</th></tr></thead><tbody>';
+      data.pending_admins.forEach(function(a){
+        var created = a.created_at ? new Date(a.created_at).toLocaleString() : '';
+        html += '<tr>'
+          + '<td>'+ (a.name||'') +'</td>'
+          + '<td>'+ (a.email||'') +'</td>'
+          + '<td>'+ created +'</td>'
+          + '<td>'
+            + '<button class="approve" onclick="approveAdmin('+ Number(a.user_id) +')">Approve</button> '
+            + '<button class="reject" onclick="rejectAdmin('+ Number(a.user_id) +')">Reject</button>'
+          + '</td>'
+        + '</tr>';
+      });
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }).catch(function(err){
+      console.error('Error loading admins:', err);
+      document.getElementById('adminList').innerHTML = '<p>Error loading admins</p>';
+    });
+  };
+
+  window.approveAdmin = function(id){
+    fetch('../api/admin_approve.php?action=approve_admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ user_id: id })
+    }).then(r=>r.json()).then(function(res){
+      alert(res.message || res.ok ? 'Admin approved' : (res.error || 'Unknown response'));
+      loadPendingAdmins();
+    }).catch(console.error);
+  };
+
+  window.rejectAdmin = function(id){
+    fetch('../api/admin_approve.php?action=reject_admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ user_id: id })
+    }).then(r=>r.json()).then(function(res){
+      alert(res.message || res.ok ? 'Admin rejected' : (res.error || 'Unknown response'));
+      loadPendingAdmins();
+    }).catch(console.error);
+  };
+
+  // Close modals when clicking on overlay
+  Array.from(document.querySelectorAll('.modal-overlay')).forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m){ m.style.display='none'; } });
+  });
+})();
+</script>
+
+</body>
+</html> 
